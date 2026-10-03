@@ -81,6 +81,57 @@
     font-style: italic;
 }
 
+.report-parameter-help {
+    margin-top: 8px;
+}
+
+.report-parameter-help summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    list-style: none;
+    color: #2271b1;
+    font-size: 12px;
+    font-weight: 500;
+    user-select: none;
+}
+
+.report-parameter-help summary::-webkit-details-marker {
+    display: none;
+}
+
+.report-parameter-help summary .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    transition: transform 0.15s ease;
+}
+
+.report-parameter-help[open] summary .dashicons {
+    transform: rotate(180deg);
+}
+
+.report-parameter-help ul {
+    margin: 8px 0 0;
+    padding-right: 18px;
+    color: #495057;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.report-parameter-help code {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.report-parameter-help p {
+    margin: 8px 0 0;
+    color: #495057;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
 .report-content {
     display: flex;
     flex-direction: column;

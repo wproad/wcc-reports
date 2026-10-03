@@ -161,6 +161,7 @@ class ReportPage {
         $export_action = $report->get_export_ajax_action();
         $parameter_label = $report->get_parameter_label();
         $parameter_placeholder = $report->get_parameter_placeholder();
+        $parameter_help = $report->get_parameter_help();
         
         ?>
         <div class="wcc-report-card">
@@ -179,6 +180,7 @@ class ReportPage {
                            placeholder="<?php echo esc_attr($parameter_placeholder); ?>"
                            value="<?php echo esc_attr($parameter_placeholder); ?>"
                            data-report="<?php echo esc_attr($report_id); ?>">
+                    <?php $this->display_parameter_help($parameter_help); ?>
                 </div>
                 <?php endif; ?>
                 
@@ -208,6 +210,41 @@ class ReportPage {
                 </div>
             </div>
         </div>
+        <?php
+    }
+
+    /**
+     * Display collapsible parameter examples under the input.
+     *
+     * @param array $help
+     */
+    private function display_parameter_help(array $help): void {
+        $items = $help['items'] ?? [];
+        $note = $help['note'] ?? '';
+
+        if (empty($items) && $note === '') {
+            return;
+        }
+        ?>
+        <details class="report-parameter-help">
+            <summary>
+                <span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+                راهنما
+            </summary>
+            <?php if (!empty($items)): ?>
+                <ul>
+                    <?php foreach ($items as $item): ?>
+                        <li>
+                            <code><?php echo esc_html($item['sample']); ?></code>
+                            <?php echo esc_html($item['text']); ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            <?php if ($note !== ''): ?>
+                <p><?php echo esc_html($note); ?></p>
+            <?php endif; ?>
+        </details>
         <?php
     }
 

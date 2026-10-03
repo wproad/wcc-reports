@@ -168,6 +168,15 @@ abstract class BaseReport {
     }
 
     /**
+     * Optional examples shown under the parameter field.
+     *
+     * @return array{items?: array<int, array{sample: string, text: string}>, note?: string}
+     */
+    public function get_parameter_help(): array {
+        return [];
+    }
+
+    /**
      * Parse user input parameters
      * Override this method in child classes to handle custom parameter parsing
      *
