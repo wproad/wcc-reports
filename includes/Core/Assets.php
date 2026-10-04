@@ -71,7 +71,7 @@ class Assets {
         wp_enqueue_style(
             $this->plugin_name . '-reports-admin',
             $this->plugin_url . '/assets/css/admin-reports.css',
-            array(),
+            array('dashicons'),
             $this->plugin_version
         );
     }

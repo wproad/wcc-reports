@@ -42,6 +42,15 @@ class LastMonthPurchasersWithoutCategory extends BaseReport {
     }
 
     /**
+     * Get the full description for this report
+     *
+     * @return string
+     */
+    public function get_description_details(): string {
+        return 'کاربرانی که در {days} شبانه‌روز گذشته تا لحظهٔ اجرا حداقل یک سفارش دارند، ولی در هیچ سفارش همین بازه محصولی از خود دسته‌بندی {category_id} نیست. زیردسته‌ها حساب نمی‌شوند و دسته، دستهٔ فعلی محصول در فروشگاه است نه دستهٔ زمان خرید. این گزارش فیلتر وضعیت بالای صفحه را اعمال نمی‌کند و وضعیت‌های در انتظار پرداخت، لغو، ناموفق و مستردشده را هم خرید حساب می‌کند؛ پیش‌نویس تسویه‌حساب و زباله نمی‌آیند. سفارش مهمان بدون حساب کاربری در شمارش حداکثر یک ردیف با شناسهٔ ۰ اضافه می‌کند که در لیست کاربران نیست. اگر days نوشته نشود بازه ۱۰ روز است، نه ۳۰؛ category_id پیش‌فرض ۱۶۹۶ است.';
+    }
+
+    /**
      * Get the SQL query to fetch user IDs for this report
      *
      * @return string

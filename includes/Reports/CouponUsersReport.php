@@ -38,7 +38,16 @@ class CouponUsersReport extends BaseReport {
      * @return string
      */
     public function get_description(): string {
-        return 'مشتریانی که از کد تخفیف مشخصی استفاده کرده‌اند';
+        return 'مشتریانی که در {days} روز گذشته از کد تخفیف {coupon_code} استفاده کرده‌اند';
+    }
+
+    /**
+     * Get the full description for this report
+     *
+     * @return string
+     */
+    public function get_description_details(): string {
+        return 'مشتریانی که در {days} شبانه‌روز گذشته تا لحظهٔ اجرا حداقل یک سفارش با وضعیت‌های انتخاب‌شده در فیلتر بالای صفحه دارند و روی همان سفارش کد تخفیف دقیقاً برابر {coupon_code} ثبت شده است. اگر days نوشته نشود بازه ۱۰۰۰ روز است. هر مشتری یک‌بار می‌آید. سفارش مهمان بدون حساب کاربری در شمارش حداکثر یک ردیف با شناسهٔ ۰ اضافه می‌کند که در لیست کاربران نیست. اگر کد خالی باشد نتیجه‌ای نیست.';
     }
 
     /**

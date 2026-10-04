@@ -27,6 +27,7 @@
 }
 
 .report-header {
+    position: relative;
     margin-bottom: 20px;
 }
 
@@ -42,6 +43,53 @@
     color: #666;
     font-size: 14px;
     line-height: 1.4;
+}
+
+.report-description-help {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 2px;
+    color: #2271b1;
+    cursor: help;
+}
+
+.report-description-help .dashicons {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+.report-description-help:focus {
+    outline: 1px solid #2271b1;
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+
+/* Anchored to the card header so the box never overflows the viewport. */
+.report-description-tooltip {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    visibility: hidden;
+    opacity: 0;
+    padding: 12px 14px;
+    background: #1d2327;
+    color: #f0f0f1;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.9;
+    text-align: right;
+    transition: opacity 0.15s ease;
+}
+
+.report-description-help:hover .report-description-tooltip,
+.report-description-help:focus .report-description-tooltip {
+    visibility: visible;
+    opacity: 1;
 }
 
 .report-parameters {

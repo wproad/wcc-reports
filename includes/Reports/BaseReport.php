@@ -36,6 +36,15 @@ abstract class BaseReport {
     abstract public function get_description(): string;
 
     /**
+     * Get the full description shown in the help tooltip
+     *
+     * @return string
+     */
+    public function get_description_details(): string {
+        return '';
+    }
+
+    /**
      * Get the SQL query to fetch user IDs for this report
      *
      * @return string

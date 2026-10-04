@@ -36,7 +36,16 @@ class ProductPurchasersReport extends BaseReport {
      * @return string
      */
     public function get_description(): string {
-        return 'مشتریانی که محصول مشخصی را در X روز گذشته خرید کرده‌اند';
+        return 'مشتریانی که محصول {product_id} را در {days} روز گذشته خرید کرده‌اند';
+    }
+
+    /**
+     * Get the full description for this report
+     *
+     * @return string
+     */
+    public function get_description_details(): string {
+        return 'مشتریانی که در {days} شبانه‌روز گذشته تا لحظهٔ اجرا حداقل یک سفارش با وضعیت‌های انتخاب‌شده در فیلتر بالای صفحه دارند و در آن سفارش محصول با شناسهٔ {product_id} بوده است. شناسه باید شناسهٔ محصول مادر باشد؛ شناسهٔ متغیر نتیجه‌ای نمی‌دهد و خرید همهٔ متغیرهای همان محصول با هم می‌آید. هر مشتری یک‌بار شمرده می‌شود. سفارش مهمان بدون حساب کاربری در شمارش حداکثر یک ردیف با شناسهٔ ۰ اضافه می‌کند که در لیست کاربران نیست. اگر product_id خالی یا صفر باشد نتیجه‌ای نیست. پیش‌فرض days برابر ۳۰ است.';
     }
 
     /**

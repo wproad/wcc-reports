@@ -36,7 +36,16 @@ class NewCustomersLastMonth extends BaseReport {
      * @return string
      */
     public function get_description(): string {
-        return 'کاربرانی که اولین سفارش آن‌ها در {days} روز گذشته بوده است';
+        return 'کاربرانی که در {days} روز گذشته ثبت‌نام کرده‌اند و در این بازه حداقل یک سفارش ثبت کرده‌اند';
+    }
+
+    /**
+     * Get the full description for this report
+     *
+     * @return string
+     */
+    public function get_description_details(): string {
+        return 'کاربرانی که در {days} شبانه‌روز گذشته تا لحظهٔ اجرای گزارش ثبت‌نام کرده‌اند و در همین بازه حداقل یک سفارش دارند. لازم نیست این سفارش اولین سفارش آن‌ها باشد؛ هم تاریخ ثبت‌نام و هم حداقل یک سفارش باید داخل این بازه باشد. فقط سفارش‌هایی با وضعیت‌های انتخاب‌شده در فیلتر بالای صفحه شمرده می‌شوند. مرز بازه ابتدای روز تقویمی نیست.';
     }
 
     /**

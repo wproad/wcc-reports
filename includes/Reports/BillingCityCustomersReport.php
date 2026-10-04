@@ -38,7 +38,16 @@ class BillingCityCustomersReport extends BaseReport {
      * @return string
      */
     public function get_description(): string {
-        return 'مشتریانی که شهر صورتحساب آن‌ها {billing_city} است';
+        return 'مشتریانی که شهر صورتحساب سفارش آن‌ها در {days} روز گذشته {billing_city} است';
+    }
+
+    /**
+     * Get the full description for this report
+     *
+     * @return string
+     */
+    public function get_description_details(): string {
+        return 'مشتریانی که در {days} شبانه‌روز گذشته تا لحظهٔ اجرا حداقل یک سفارش با وضعیت‌های انتخاب‌شده در فیلتر بالای صفحه دارند و شهر صورتحساب همان سفارش شامل عبارت {billing_city} است. شهر پروفایل کاربر ملاک نیست و تطبیق بخشی است؛ مثلاً «ری» می‌تواند «تبریز» یا «شهریار» را هم بیاورد. کافی است یکی از سفارش‌های این بازه این شرط را داشته باشد. اگر days نوشته نشود بازه ۹۰ روز است. سفارش مهمان بدون حساب کاربری در شمارش حداکثر یک ردیف با شناسهٔ ۰ اضافه می‌کند که در لیست کاربران نیست.';
     }
 
     /**

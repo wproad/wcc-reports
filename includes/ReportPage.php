@@ -70,7 +70,7 @@ class ReportPage {
             <!-- Global Order Status Filter -->
             <div class="wcc-global-status-filter" style="background: #fff; padding: 20px; margin: 20px 0; border: 1px solid #ccd0d4; border-radius: 4px;">
                 <h3>فیلتر وضعیت سفارشات (عمومی)</h3>
-                <p>وضعیت‌های سفارشاتی که در تمام گزارش‌ها لحاظ شوند را انتخاب کنید:</p>
+                <p>وضعیت‌هایی که در گزارش‌ها شمرده می‌شوند را انتخاب کنید. گزارش «خریدارانی که از دسته‌ای خاص خرید نکرده‌اند» این فیلتر را اعمال نمی‌کند.</p>
                 
                 <?php
                 // Handle form submission first
@@ -157,6 +157,7 @@ class ReportPage {
         $report_id = $report->get_id();
         $report_title = $report->get_title();
         $report_description = $report->get_description();
+        $description_details = $report->get_description_details();
         $ajax_action = $report->get_ajax_action();
         $export_action = $report->get_export_ajax_action();
         $parameter_label = $report->get_parameter_label();
@@ -167,7 +168,15 @@ class ReportPage {
         <div class="wcc-report-card">
             <div class="report-header">
                 <h2><?php echo esc_html($report_title); ?></h2>
-                <p><?php echo esc_html($report_description); ?></p>
+                <p>
+                    <?php echo esc_html($report_description); ?>
+                    <?php if ($description_details !== ''): ?>
+                        <span class="report-description-help" tabindex="0" role="button" aria-label="توضیحات کامل گزارش">
+                            <span class="dashicons dashicons-editor-help" aria-hidden="true"></span>
+                            <span class="report-description-tooltip" role="tooltip"><?php echo esc_html($description_details); ?></span>
+                        </span>
+                    <?php endif; ?>
+                </p>
             </div>
             
             <div class="report-content">
