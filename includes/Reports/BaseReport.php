@@ -106,6 +106,11 @@ abstract class BaseReport {
         foreach ($statuses as $key => $label) {
             $formatted_statuses[$key] = $label;
         }
+
+        // Trash is not part of wc_get_order_statuses(). HPOS stores it as "trash".
+        if (!isset($formatted_statuses['trash'])) {
+            $formatted_statuses['trash'] = __('Trash', 'woocommerce');
+        }
         
         return $formatted_statuses;
     }
@@ -366,6 +371,10 @@ abstract class BaseReport {
 
         // Get detailed user information with order counts and phone numbers
         $user_ids_placeholder = implode(',', array_fill(0, count($user_ids), '%d'));
+
+        // Trash stays out of the count unless it is explicitly selected in the global filter.
+        $include_trash = in_array('trash', self::get_global_order_statuses(), true);
+        $trash_condition = $include_trash ? '' : " AND o.status NOT IN ('trash', 'wc-trash')";
         
         // Build ORDER BY clause based on sort parameters
         $order_by_clause = '';
@@ -392,7 +401,7 @@ abstract class BaseReport {
                     MAX(o.date_created_gmt) as last_order_date
              FROM {$wpdb->users} u
              LEFT JOIN {$wpdb->usermeta} um ON u.ID = um.user_id AND um.meta_key = 'phone'
-             LEFT JOIN {$order_table_name} o ON u.ID = o.customer_id
+             LEFT JOIN {$order_table_name} o ON u.ID = o.customer_id{$trash_condition}
              WHERE u.ID IN ({$user_ids_placeholder})
              GROUP BY u.ID
              {$order_by_clause}",
