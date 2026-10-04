@@ -214,7 +214,7 @@ class ReportPage {
 
                     <a href="<?php echo admin_url('admin.php?page=customer-reports&view=details&type=' . esc_attr($report_id)); ?>"
                        class="button button-secondary" target="_blank" style="opacity: 0.5; pointer-events: none;">
-                        لیست
+                        لیست کاربران
                     </a>
                 </div>
             </div>
@@ -308,7 +308,7 @@ class ReportPage {
                                 <th>تلفن</th>
                                 <th>
                                     <a href="<?php echo admin_url('admin.php?page=customer-reports&view=details&type=' . esc_attr($report_type) . '&sort_by=order_count&sort_order=' . $current_sort['order_count']); ?>">
-                                        سفارشات
+                                        تعداد کل سفارشات
                                         <?php if ($sort_by === 'order_count'): ?>
                                             <span class="sort-indicator"><?php echo $sort_order === 'ASC' ? '↑' : '↓'; ?></span>
                                         <?php endif; ?>

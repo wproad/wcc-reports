@@ -214,6 +214,13 @@
     text-align: center;
 }
 
+.report-unit {
+    font-size: 15px;
+    font-weight: 500;
+    color: #5a7a9a;
+    margin-inline-start: 6px;
+}
+
 .placeholder {
     color: #999;
     font-style: italic;

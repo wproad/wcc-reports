@@ -39,7 +39,7 @@ jQuery(document).ready(function($) {
             },
             success: function(response) {
                 if (response.success) {
-                    $reportValue.html('<span class="report-number">' + response.data.count.toLocaleString() + '</span>');
+                    $reportValue.html('<span class="report-number">' + response.data.count.toLocaleString() + '</span><span class="report-unit">کاربر</span>');
                     showToast('گزارش با موفقیت تولید شد!', 'success');
                     
                     // Enable List and Excel buttons
