@@ -270,6 +270,9 @@ class ReportPage {
 
         $sort_by = sanitize_text_field($_GET['sort_by'] ?? 'display_name');
         $sort_order = sanitize_text_field($_GET['sort_order'] ?? 'ASC');
+
+        // Same parameters get_users_details() falls back to, so the header matches the rows.
+        $used_params = $report->get_cached_user_params();
         
         // Get current sort parameters for links
         $current_sort = array(
@@ -287,6 +290,16 @@ class ReportPage {
                 </a>
                 <?php echo esc_html($report->get_title()); ?> - جزئیات کاربران
             </h1>
+
+            <p class="wcc-reports-used-params">
+                <span class="dashicons dashicons-filter" aria-hidden="true"></span>
+                فیلتر این گزارش:
+                <?php if ($used_params !== ''): ?>
+                    <code><?php echo esc_html($used_params); ?></code>
+                <?php else: ?>
+                    <em>بدون پارامتر (مقادیر پیش‌فرض گزارش)</em>
+                <?php endif; ?>
+            </p>
             
             <div class="wcc-reports-user-details-container">
                 <div class="wcc-reports-user-details-table-wrapper">
