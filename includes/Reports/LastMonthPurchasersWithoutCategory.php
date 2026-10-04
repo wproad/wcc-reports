@@ -102,9 +102,10 @@ class LastMonthPurchasersWithoutCategory extends BaseReport {
         $days = isset($user_params['days']) ? intval($user_params['days']) : 10;
         $category_id = isset($user_params['category_id']) ? intval($user_params['category_id']) : 1696;
 
-        // Calculate date range based on user input
-        $end_date = current_time('mysql');
-        $start_date = date('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date)));
+        // Calculate date range based on user input. Order dates are stored in GMT.
+        $end_date = current_time('mysql', true);
+        $start_date = gmdate('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date . ' UTC')));
+
         
         // Get all users who have made orders in the specified period
         $order_table_name = $wpdb->prefix . 'wc_orders';

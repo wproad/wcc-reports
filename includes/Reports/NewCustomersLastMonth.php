@@ -81,8 +81,9 @@ class NewCustomersLastMonth extends BaseReport {
         $user_params = $this->parse_user_parameters($user_input);
         $days = isset($user_params['days']) ? intval($user_params['days']) : 30;
 
-        $end_date = current_time('mysql');
-        $start_date = date('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date)));
+        // Both user_registered and order dates are stored in GMT.
+        $end_date = current_time('mysql', true);
+        $start_date = gmdate('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date . ' UTC')));
 
         return [$start_date, $end_date, $start_date, $end_date];
     }

@@ -99,9 +99,9 @@ class BillingCityCustomersReport extends BaseReport {
         $days = isset($user_params['days']) ? intval($user_params['days']) : 90;
         Logger::log("BillingCityCustomersReport - extracted days: " . $days);
 
-        // Calculate date range
-        $end_date = current_time('mysql');
-        $start_date = date('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date)));
+        // Calculate date range. Order dates are stored in GMT.
+        $end_date = current_time('mysql', true);
+        $start_date = gmdate('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date . ' UTC')));
         Logger::log("BillingCityCustomersReport - date range: {$start_date} to {$end_date}");
 
         // Use LIKE search for city name (handles spelling variations)

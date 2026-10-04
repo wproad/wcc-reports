@@ -86,9 +86,9 @@ class ProductPurchasersReport extends BaseReport {
             return [0, '1970-01-01 00:00:00', '1970-01-01 00:00:00']; // Return empty result for invalid product ID
         }
 
-        // Calculate date range
-        $end_date = current_time('mysql');
-        $start_date = date('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date)));
+        // Calculate date range. Order dates are stored in GMT.
+        $end_date = current_time('mysql', true);
+        $start_date = gmdate('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date . ' UTC')));
 
         return [$product_id, $start_date, $end_date];
     }

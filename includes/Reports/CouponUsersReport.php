@@ -107,9 +107,9 @@ class CouponUsersReport extends BaseReport {
         $days = isset($user_params['days']) ? intval($user_params['days']) : 1000;
         Logger::log("CouponUsersReport - extracted days: " . $days);
 
-        // Calculate date range
-        $end_date = current_time('mysql');
-        $start_date = date('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date)));
+        // Calculate date range. Order dates are stored in GMT.
+        $end_date = current_time('mysql', true);
+        $start_date = gmdate('Y-m-d H:i:s', strtotime("-{$days} days", strtotime($end_date . ' UTC')));
         Logger::log("CouponUsersReport - date range: {$start_date} to {$end_date}");
 
         Logger::log("CouponUsersReport - returning parameters: [" . $coupon_code . ", " . $start_date . ", " . $end_date . "]");
