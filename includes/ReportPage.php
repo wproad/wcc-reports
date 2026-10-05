@@ -30,6 +30,7 @@ class ReportPage {
         Reports\ReportRegistry::register(new Reports\LastMonthCustomers());
         Reports\ReportRegistry::register(new Reports\NewCustomersLastMonth());
         Reports\ReportRegistry::register(new Reports\LastWeekInactiveUsers());
+        Reports\ReportRegistry::register(new Reports\RecentVipUsers());
         Reports\ReportRegistry::register(new Reports\LastMonthPurchasersWithoutCategory());
         Reports\ReportRegistry::register(new Reports\ProductPurchasersReport());
         Reports\ReportRegistry::register(new Reports\CouponUsersReport());
