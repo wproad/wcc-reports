@@ -20,6 +20,30 @@ class ReportPage {
         
         $this->report_manager = new Reports\ReportManager();
         add_action('admin_menu', array($this, 'add_reports_page'));
+        add_filter('behsima_admin_bar_report_links', array($this, 'add_admin_bar_link'));
+    }
+
+    /**
+     * Toolbar link to گزارش‌های مشتریان.
+     *
+     * @param array $links Items already added by earlier callbacks.
+     * @return array
+     */
+    public function add_admin_bar_link( $links ) {
+        if ( ! is_array( $links ) ) {
+            $links = array();
+        }
+
+        $links[] = array(
+            'id'        => 'customer-reports',
+            'title'     => 'گزارش‌های مشتریان',
+            'href'      => admin_url( 'admin.php?page=customer-reports' ),
+            'available' => function () {
+                return current_user_can( 'manage_options' );
+            },
+        );
+
+        return $links;
     }
 
     /**
