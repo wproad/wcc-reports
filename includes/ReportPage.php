@@ -73,7 +73,6 @@ class ReportPage {
             'manage_options', // Capability required
             'customer-reports', // Menu slug
             array($this, 'display_reports_page'), // Function to display the page
-            'dashicons-chart-bar', // Icon
             30 // Position
         );
     }
