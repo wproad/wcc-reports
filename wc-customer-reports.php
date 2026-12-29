@@ -41,7 +41,9 @@ class WCC_Reports {
         $this->includes();
         $this->hooks();
         $this->instances();
-        $this->load_textdomain();
+        add_action('init', function () {
+            $this->load_textdomain();
+        });
     }
 
 
@@ -52,7 +54,7 @@ class WCC_Reports {
         if (!function_exists('get_plugin_data')) {
             require_once(ABSPATH . 'wp-admin/includes/plugin.php');
         }
-        $plugin_data = get_plugin_data(__FILE__);
+        $plugin_data = get_plugin_data(__FILE__, true, false);
 
         self::$plugin_version = $plugin_data['Version'];
         self::$plugin_text_domain = $plugin_data['TextDomain'];
@@ -132,7 +134,7 @@ class WCC_Reports {
      * Load plugin text domain
      */
     private function load_textdomain() {
-        load_plugin_textdomain(self::$plugin_text_domain, false, self::$plugin_path . 'languages/');
+        load_plugin_textdomain(self::$plugin_text_domain, false, plugin_basename(self::$plugin_path) . 'languages/');
     }
 }
 
