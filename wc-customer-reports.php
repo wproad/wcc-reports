@@ -4,7 +4,7 @@ Plugin Name: گزارشات مشتریان ووکامرس
 Plugin URI: https://github.com/ihamedm/wcc-reports
 Description: گزارش گیری پیشرفته از مشتریان ووکامرس با قابلیت فیلتر و خروجی گرفتن در فرمت های مختلف
 Version: 1.2.3
-Author: Hamed Movasaqpoor
+Author: WP road
 Author URI: https://github.com/ihamedm
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
